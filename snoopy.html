@@ -1,1 +1,35 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Message for Kayla!</title> <meta name="description" content="Hello little lady! I am trying this html footer thing out so it should just appear as a image and this message while the website itself doesnt exist! I love you!">  <meta property="og:type" content="website"> <meta property="og:title" content="A little something for you 💛"> <meta property="og:description" content="Snoopy sent you a hug. Hope your day is a good one!"> <meta property="og:image" content="https://raw.githubusercontent.com/LoggyDev/Kayla/refs/heads/main/snoop21.png">  <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Hiiiii kaylaa!"> <meta name="twitter:description" content="Hello little lady! I am trying this html footer thing out so it should just appear as a image and this message while the website itself doesnt exist! I love you!"> <meta name="twitter:image" content="https://raw.githubusercontent.com/LoggyDev/Kayla/refs/heads/main/snoop21.png"> </head> <body></body> </html>
+
+<script>
+  const title = "A little something for you 💛";
+  const message = "Hello little lady! I love you!";
+  const image = "https://raw.githubusercontent.com/LoggyDev/Kayla/refs/heads/main/snoop21.png";
+
+  const time = new Date().toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true
+  });
+  
+  const finalMessage = `${message} Time sent: ${time}`;
+
+  function addMeta(name, content, property = false) {
+    const meta = document.createElement("meta");
+    meta.setAttribute(property ? "property" : "name", name);
+    meta.content = content;
+    document.head.appendChild(meta);
+  }
+
+  document.title = title;
+
+  addMeta("description", finalMessage);
+  addMeta("og:type", "website", true);
+  addMeta("og:title", title, true);
+  addMeta("og:description", finalMessage, true);
+  addMeta("og:image", image, true);
+
+  addMeta("twitter:card", "summary_large_image");
+  addMeta("twitter:title", title);
+  addMeta("twitter:description", finalMessage);
+  addMeta("twitter:image", image);
+</script>
+</head>
